@@ -2,236 +2,111 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DiverToons — Diversión sin fin</title>
-<meta name="description" content="DiverToons: videos llenos de diversión, risas y aventuras para niños. ¡Suscríbete en YouTube y síguenos en redes!">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Divertoons: juega con Solovino, Muni y Xhan</title>
+<meta name="description" content="Un juego y un cuento para niños, en español y en inglés, con Solovino el sol, Muni la luna y Xhan la Tierra. Sin anuncios y sin pedir datos.">
+<meta name="theme-color" content="#FFCD0A">
 <link rel="icon" type="image/png" href="assets/images/divertoons-logo.png">
-<link rel="stylesheet" href="assets/css/bootstrap.min.css">
-<link rel="stylesheet" href="assets/css/fontawesome.min.css">
-<link rel="stylesheet" href="assets/css/divertoons.css">
+<link rel="preload" href="assets/divertoons/letras/titan-one.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/divertoons/estilo.css">
 </head>
 <body>
 
-<!-- ================= NAVBAR ================= -->
-<nav class="navbar navbar-expand-lg dt-navbar">
-  <div class="dt-container d-flex align-items-center justify-content-between w-100">
-    <a class="navbar-brand" href="index.html"><img src="assets/images/divertoons-logo.png" alt="DiverToons"></a>
-    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#dtNav">
-      <i class="fa-solid fa-bars fa-lg"></i>
-    </button>
-    <div class="collapse navbar-collapse flex-grow-0" id="dtNav">
-      <ul class="navbar-nav mb-2 mb-lg-0">
-        <li class="nav-item"><a class="nav-link active" href="index.html">Inicio</a></li>
-        <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Knowledge Test</a>
-          <ul class="dropdown-menu">
-            <li><a class="dropdown-item" href="knowledge-test/reino-magico.html">🦄 Magical Reading &amp; Math</a></li>
-            <li><a class="dropdown-item" href="knowledge-test/reto-galactico.html">🚀 Cosmic Brain Quest</a></li>
-          </ul>
-        </li>
-        <li class="nav-item"><a class="nav-link" href="about.html">Sobre Nosotros</a></li>
-        <li class="nav-item"><a class="nav-link" href="merch.html">Merch</a></li>
-        <li class="nav-item"><a class="nav-link" href="contact.html">Contacto</a></li>
-      </ul>
+<button class="redondo sonido" id="sonido" type="button" aria-pressed="false" aria-label="Silenciar / Mute">
+  <svg viewBox="0 0 34 34" aria-hidden="true"><path d="M4 12h6l9-7v24l-9-7H4z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path class="ondas" d="M23 12q4 5 0 10M27 8q7 9 0 18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path class="tache" d="M23 12l8 10M31 12l-8 10" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg>
+</button>
+<button class="redondo volver" id="volver" type="button" aria-label="Volver / Back" hidden>
+  <svg viewBox="0 0 34 34" aria-hidden="true"><path d="M21 6L9 17l12 11" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+
+<main id="portada" class="pantalla portada">
+  <section class="dia">
+    <h1 class="marca"><img src="assets/divertoons/img/marca.webp" width="400" height="213" alt="Divertoons"></h1>
+    <button class="personaje sol" type="button" data-ir="juego" aria-label="Jugar con Solovino / Play with Solovino"><img src="assets/divertoons/img/solovino.webp" width="381" height="372" alt=""></button>
+    <p class="dice"><span>¡Ya llegué!</span> <span>¿A qué jugamos?</span></p>
+    <button class="boton jugar" type="button" data-ir="juego"><span>Jugar</span><span lang="en">Play</span></button>
+  </section>
+  <button class="personaje xhan" type="button" id="hola-xhan" aria-label="Oír a Xhan / Hear Xhan"><img src="assets/divertoons/img/xhan.svg" width="860" height="850" alt=""><img class="sobre" src="assets/divertoons/img/sobre.svg" width="240" height="180" alt=""></button>
+  <section class="noche">
+    <button class="personaje luna" type="button" data-ir="cuento" aria-label="Cuento con Muni / Story with Muni"><img src="assets/divertoons/img/muni.svg" width="700" height="870" alt=""></button>
+    <p class="dice" lang="en">Come closer. I’ll tell you quietly.</p>
+    <button class="boton cuentos" type="button" data-ir="cuento"><span>Cuento</span><span lang="en">Story</span></button>
+    <button class="puerta" type="button" data-ir="pregunta"><span>Para adultos</span><span lang="en">For grown-ups</span></button>
+  </section>
+</main>
+
+<main id="juego" class="pantalla juego" hidden>
+  <h1 class="oculto">El recado / The message</h1>
+  <div class="pide">
+    <button class="personaje" id="quien" type="button" aria-label="Oír otra vez / Hear it again"><img id="quien-img" src="assets/divertoons/img/solovino.webp" alt=""></button>
+    <div class="globo">
+      <div id="globo-dibujo"></div>
+      <p id="globo-texto" aria-live="polite"></p>
     </div>
-    <div class="d-none d-lg-flex align-items-center">
-      <div class="dt-lang-toggle"><a class="active" href="index.html">ES</a> / <a href="en/index.html">EN</a></div>
-      <div class="dt-social-mini">
-        <a href="https://www.youtube.com/@Divertoonsmx" target="_blank" rel="noopener" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
-        <a href="https://www.facebook.com/divertoonsmx" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
-        <a href="https://www.tiktok.com/@divertoonsmx" target="_blank" rel="noopener" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
-      </div>
+    <button class="chico" id="traduce" type="button">In English</button>
+  </div>
+  <div class="cosas" id="cosas"></div>
+  <div class="bolsa">
+    <img class="xhan-chico" id="xhan-juego" src="assets/divertoons/img/xhan.svg" alt="Xhan">
+    <p id="xhan-dice" aria-live="polite"></p>
+    <div class="lugares" id="lugares"></div>
+  </div>
+</main>
+
+<div id="giro" class="pantalla giro" hidden>
+  <div class="disco"></div>
+  <img src="assets/divertoons/img/xhan.svg" alt="Xhan">
+  <p><span>Se hizo de noche</span><span lang="en">Now it’s night</span></p>
+</div>
+
+<main id="final" class="pantalla final" hidden>
+  <div class="amanecer">
+    <img class="f-luna" src="assets/divertoons/img/muni.svg" alt="Muni">
+    <img class="f-sol" src="assets/divertoons/img/solovino.webp" alt="Solovino">
+    <img class="f-xhan" src="assets/divertoons/img/xhan.svg" alt="Xhan">
+  </div>
+  <div class="llego">
+    <h1><span>¡El recado llegó!</span><span lang="en">The message made it!</span></h1>
+    <div class="aprendidas" id="aprendidas"></div>
+    <button class="boton jugar" type="button" id="ver-cuento"><span id="vc-es"></span><span id="vc-en" lang="en"></span></button>
+    <button class="boton otra" type="button" data-ir="juego"><span>Jugar otra vez</span><span lang="en">Play again</span></button>
+    <p class="casa" id="casa"></p>
+  </div>
+</main>
+
+<main id="cuento" class="pantalla cuento" hidden>
+  <div class="escena" id="escena"></div>
+  <div class="hoja">
+    <h1 class="oculto">La primera estrella de Solovino / Solovino’s First Star</h1>
+    <p id="c-es" lang="es"></p>
+    <p id="c-en" lang="en"></p>
+    <p class="cuenta" id="c-num"></p>
+    <div class="mandos">
+      <button class="redondo" id="c-antes" type="button" aria-label="Página anterior / Previous page"><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M21 6L9 17l12 11" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="boton oir" id="c-oir" type="button"><span>Oír</span><span lang="en">Listen</span></button>
+      <button class="redondo" id="c-sigue" type="button" aria-label="Página siguiente / Next page"><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M13 6l12 11-12 11" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="boton jugar" id="c-juega" type="button" data-ir="juego"><span>Juega y sigue el cuento</span><span lang="en">Play to see what’s next</span></button>
     </div>
   </div>
-</nav>
+</main>
 
-<!-- ================= HERO ================= -->
-<header class="dt-hero">
-  <img src="assets/images/cloud.png" class="dt-shape dt-floating" style="top:6%;left:2%;width:80px" alt="">
-  <img src="assets/images/big-cloud.png" class="dt-shape dt-floating" style="top:8%;right:4%;width:140px;animation-delay:.5s" alt="">
-  <img src="assets/images/beach-ball.png" class="dt-shape dt-floating" style="bottom:4%;right:10%;width:70px;animation-delay:1s" alt="">
-  <img src="assets/images/duck.png" class="dt-shape dt-floating" style="bottom:2%;left:3%;width:60px;animation-delay:1.5s" alt="">
+<main id="pregunta" class="pantalla pregunta" hidden>
+  <img src="assets/divertoons/img/xhan.svg" alt="Xhan">
+  <form id="p-forma" novalidate>
+    <h1><span>Esta puerta es para adultos</span><span lang="en">This door is for <b class="junto">grown-ups</b></span></h1>
+    <label for="p-resp" id="p-texto"></label>
+    <input id="p-resp" type="text" inputmode="numeric" autocomplete="off">
+    <p id="p-aviso" role="status"></p>
+    <button class="boton" type="submit"><span>Entrar</span><span lang="en">Enter</span></button>
+  </form>
+</main>
 
-  <div class="dt-container">
-    <div class="row align-items-center">
-      <div class="col-lg-6">
-        <h1>¡Aventuras y risas sin parar con <span class="dt-accent">DiverToons</span>!</h1>
-        <p class="lead">Videos coloridos y divertidos para que los peques se rían, canten y aprendan. ¡Nuevo contenido cada semana!</p>
-        <div class="dt-hero-buttons">
-          <a class="dt-btn dt-btn-youtube" href="https://www.youtube.com/@Divertoonsmx" target="_blank" rel="noopener"><i class="fa-brands fa-youtube"></i> Suscríbete en YouTube</a>
-          <a class="dt-btn dt-btn-outline" href="merch.html"><i class="fa-solid fa-bag-shopping"></i> Ver Merch</a>
-        </div>
-      </div>
-      <div class="col-lg-6 dt-hero-logo text-center">
-        <img src="assets/images/divertoons-logo.png" alt="Personajes DiverToons">
-      </div>
-    </div>
-  </div>
-</header>
+<main id="adultos" class="pantalla adultos" hidden>
+  <div class="papel" id="papel"></div>
+</main>
 
-<!-- ================= VIDEOS ================= -->
-<section class="dt-section">
-  <div class="dt-container">
-    <div class="dt-section-title dt-fade">
-      <span class="tag">🎬 Videos</span>
-      <h2>Nuestro contenido</h2>
-      <p>Descubre el mundo de DiverToons en YouTube: canciones, aventuras y mucha diversión.</p>
-    </div>
-    <div class="row g-4">
-      <div class="col-md-4 dt-fade">
-        <a class="dt-video-card" href="https://www.youtube.com/@Divertoonsmx/videos" target="_blank" rel="noopener">
-          <div class="dt-video-thumb"><span class="play-icon"><i class="fa-solid fa-play"></i></span></div>
-          <div class="caption">Nuevos videos cada semana</div>
-        </a>
-      </div>
-      <div class="col-md-4 dt-fade">
-        <a class="dt-video-card" href="https://www.youtube.com/@Divertoonsmx/videos" target="_blank" rel="noopener">
-          <div class="dt-video-thumb"><span class="play-icon"><i class="fa-solid fa-play"></i></span></div>
-          <div class="caption">Aventuras llenas de risas</div>
-        </a>
-      </div>
-      <div class="col-md-4 dt-fade">
-        <a class="dt-video-card" href="https://www.youtube.com/@Divertoonsmx/videos" target="_blank" rel="noopener">
-          <div class="dt-video-thumb"><span class="play-icon"><i class="fa-solid fa-play"></i></span></div>
-          <div class="caption">Música y diversión en familia</div>
-        </a>
-      </div>
-    </div>
-    <div class="text-center mt-5 dt-fade">
-      <a class="dt-btn dt-btn-coral" href="https://www.youtube.com/@Divertoonsmx/videos" target="_blank" rel="noopener">Ver todos los videos <i class="fa-solid fa-arrow-right"></i></a>
-    </div>
-  </div>
-</section>
-
-<!-- ================= CHARACTERS TEASER ================= -->
-<section class="dt-section" style="background:var(--dt-white)">
-  <div class="dt-container">
-    <div class="dt-section-title dt-fade">
-      <span class="tag">✨ Personajes</span>
-      <h2>Conoce a la pandilla</h2>
-      <p>Sol, Luna y su amigo el planeta te acompañan en cada aventura.</p>
-    </div>
-    <div class="row g-4">
-      <div class="col-md-4 dt-fade">
-        <div class="dt-character">
-          <div class="avatar" style="background:var(--dt-orange)"><i class="fa-solid fa-sun"></i></div>
-          <h3>Sol</h3>
-          <p>Siempre alegre y lleno de energía, ¡le encanta empezar cada aventura con una sonrisa!</p>
-        </div>
-      </div>
-      <div class="col-md-4 dt-fade">
-        <div class="dt-character">
-          <div class="avatar" style="background:var(--dt-yellow)"><i class="fa-solid fa-moon"></i></div>
-          <h3>Luna</h3>
-          <p>Tranquila y soñadora, cuida de todos cuando llega la hora de contar cuentos.</p>
-        </div>
-      </div>
-      <div class="col-md-4 dt-fade">
-        <div class="dt-character">
-          <div class="avatar" style="background:var(--dt-teal)"><i class="fa-solid fa-earth-americas"></i></div>
-          <h3>Planeta</h3>
-          <p>Curioso y aventurero, ¡siempre tiene puestos sus lentes para explorar el universo!</p>
-        </div>
-      </div>
-    </div>
-    <div class="text-center mt-5 dt-fade">
-      <a class="dt-btn dt-btn-teal" href="about.html">Sobre Nosotros <i class="fa-solid fa-arrow-right"></i></a>
-    </div>
-  </div>
-</section>
-
-<!-- ================= MERCH TEASER ================= -->
-<section class="dt-section">
-  <div class="dt-container">
-    <div class="dt-section-title dt-fade">
-      <span class="tag">🛍️ Próximamente</span>
-      <h2>Merch de DiverToons</h2>
-      <p>Estamos preparando productos oficiales para que lleves la diversión a todas partes.</p>
-    </div>
-    <div class="row g-4">
-      <div class="col-md-4 dt-fade">
-        <div class="dt-card dt-merch-card">
-          <span class="dt-merch-ribbon">Pronto</span>
-          <div class="dt-merch-thumb" style="background:var(--dt-coral)"><i class="fa-solid fa-shirt"></i></div>
-          <h3>Playeras</h3>
-          <p>Luce la diversión con estilo.</p>
-        </div>
-      </div>
-      <div class="col-md-4 dt-fade">
-        <div class="dt-card dt-merch-card">
-          <span class="dt-merch-ribbon">Pronto</span>
-          <div class="dt-merch-thumb" style="background:var(--dt-orange)"><i class="fa-solid fa-mug-hot"></i></div>
-          <h3>Tazas</h3>
-          <p>Empieza el día con alegría.</p>
-        </div>
-      </div>
-      <div class="col-md-4 dt-fade">
-        <div class="dt-card dt-merch-card">
-          <span class="dt-merch-ribbon">Pronto</span>
-          <div class="dt-merch-thumb" style="background:var(--dt-teal)"><i class="fa-solid fa-bag-shopping"></i></div>
-          <h3>Gorras y más</h3>
-          <p>Accesorios llenos de diversión.</p>
-        </div>
-      </div>
-    </div>
-    <div class="text-center mt-5 dt-fade">
-      <a class="dt-btn dt-btn-coral" href="merch.html">Ver más <i class="fa-solid fa-arrow-right"></i></a>
-    </div>
-  </div>
-</section>
-
-<!-- ================= FOLLOW ================= -->
-<section class="dt-section">
-  <div class="dt-container">
-    <div class="dt-follow dt-fade">
-      <h2>¡Síguenos en todas partes!</h2>
-      <p>No te pierdas ningún video, sorteo ni novedad de DiverToons.</p>
-      <div class="dt-follow-buttons">
-        <a class="youtube" href="https://www.youtube.com/@Divertoonsmx" target="_blank" rel="noopener"><i class="fa-brands fa-youtube"></i> YouTube</a>
-        <a class="facebook" href="https://www.facebook.com/divertoonsmx" target="_blank" rel="noopener"><i class="fa-brands fa-facebook-f"></i> Facebook</a>
-        <a class="tiktok" href="https://www.tiktok.com/@divertoonsmx" target="_blank" rel="noopener"><i class="fa-brands fa-tiktok"></i> TikTok</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= FOOTER ================= -->
-<footer class="dt-footer">
-  <div class="dt-container">
-    <div class="row g-4">
-      <div class="col-lg-4">
-        <div class="dt-footer-logo"><img src="assets/images/divertoons-logo.png" alt="DiverToons"></div>
-        <p>Diversión sin fin para toda la familia. Videos, aventuras y pronto, ¡merch oficial!</p>
-      </div>
-      <div class="col-lg-4">
-        <h4>Enlaces</h4>
-        <p><a href="index.html">Inicio</a></p>
-        <p><a href="knowledge-test/reino-magico.html">🦄 Magical Reading &amp; Math</a></p>
-        <p><a href="knowledge-test/reto-galactico.html">🚀 Cosmic Brain Quest</a></p>
-        <p><a href="about.html">Sobre Nosotros</a></p>
-        <p><a href="merch.html">Merch</a></p>
-        <p><a href="contact.html">Contacto</a></p>
-      </div>
-      <div class="col-lg-4">
-        <h4>Síguenos</h4>
-        <div class="dt-social-mini">
-          <a href="https://www.youtube.com/@Divertoonsmx" target="_blank" rel="noopener" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
-          <a href="https://www.facebook.com/divertoonsmx" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
-          <a href="https://www.tiktok.com/@divertoonsmx" target="_blank" rel="noopener" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
-        </div>
-      </div>
-    </div>
-    <hr>
-    <div class="bottom">
-      <span>© 2026 DiverToons. Todos los derechos reservados.</span>
-      <span><a href="index.html">ES</a> / <a href="en/index.html">EN</a></span>
-    </div>
-  </div>
-</footer>
-
-<button id="dtToTop" aria-label="Subir"><i class="fa-solid fa-arrow-up"></i></button>
-
-<script src="assets/js/bootstrap.bundle.min.js"></script>
-<script src="assets/js/main.js"></script>
+<noscript><p class="sin-js">Este juego necesita JavaScript. / This game needs JavaScript.</p></noscript>
+<script src="assets/divertoons/textos.js"></script>
+<script src="assets/divertoons/juego.js"></script>
 </body>
 </html>
